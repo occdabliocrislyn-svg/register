@@ -10,8 +10,13 @@ class BlogController extends Controller
     public function fetchAllBlog(Request $request)
     {
         $blogs = Blog::get();
-
         return response()->json($blogs);
+    }
+
+    public function fetchBlog($id)
+    {
+        $blog = Blog::findOrFail($id);
+        return response()->json($blog);
     }
 
     public function createBlog(Request $request)
@@ -36,5 +41,35 @@ class BlogController extends Controller
         return response()->json([
             'message' => 'Blog created successfully!'
         ], 200);
+    }
+
+    public function updateBlog(Request $request, $id)
+    {
+        $blog = Blog::findOrFail($id);
+
+        $request->validate([
+            'title' => ['required'],
+            'description' => ['required'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png'],
+        ]);
+
+        if ($request->hasFile('image')) {
+            $image_url = $request->file('image')->store('blogs', 'public');
+            $blog->image = $image_url;
+        }
+
+        $blog->title = $request->title;
+        $blog->description = $request->description;
+        $blog->save();
+
+        return response()->json(['message' => 'Blog updated successfully!']);
+    }
+
+    public function deleteBlog($id)
+    {
+        $blog = Blog::findOrFail($id);
+        $blog->delete();
+
+        return response()->json(['message' => 'Blog deleted successfully!']);
     }
 }

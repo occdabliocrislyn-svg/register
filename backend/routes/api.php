@@ -14,4 +14,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/create/blog', [BlogController::class, 'createBlog']);
     Route::get('/blogs', [BlogController::class, 'fetchAllBlog']);
+    Route::get('/blogs/{id}', [BlogController::class, 'fetchBlog']);
+    Route::put('/blogs/{id}', [BlogController::class, 'updateBlog']);     
+    Route::delete('/blogs/{id}', [BlogController::class, 'deleteBlog']);   
 });
