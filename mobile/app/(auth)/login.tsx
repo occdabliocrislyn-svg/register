@@ -35,53 +35,75 @@ export default function Login() {
   };
 
   return (
-    <View className="flex-1 items-center justify-center p-4">
-      <View className="bg-white shadow-md p-4 w-full gap-4">
-        <Text className="text-xl font-bold text-center">Login</Text>
+    <View className="flex-1 justify-center px-6 bg-blue-50">
+      {/* Card */}
+      <View className="bg-white p-6 rounded-3xl shadow-xl gap-5">
+
+        {/* Title */}
+        <View className="items-center mb-2">
+          <Text className="text-3xl font-extrabold text-blue-600">
+            Welcome Back
+          </Text>
+          <Text className="text-gray-400 text-sm mt-1">
+            Login to continue
+          </Text>
+        </View>
 
         {/* Email */}
         <View>
+          <Text className="text-gray-600 mb-1 ml-1">Email</Text>
           <TextInput
             value={email}
             onChangeText={setEmail}
-            className="h-12 px-4 border"
-            placeholder="email gamita"
-            
+            className="h-12 px-4 rounded-xl border border-gray-200 bg-gray-50"
+            placeholder="example@email.com"
             autoCapitalize="none"
           />
           {errors.email && (
-            <Text className="text-red-500 text-sm mt-1">{errors.email}</Text>
+            <Text className="text-red-500 text-xs mt-1">{errors.email}</Text>
           )}
         </View>
 
         {/* Password */}
         <View>
+          <Text className="text-gray-600 mb-1 ml-1">Password</Text>
           <TextInput
             value={password}
             onChangeText={setPassword}
-            className="h-12 px-4 border"
-            placeholder="password nimo"
+            className="h-12 px-4 rounded-xl border border-gray-200 bg-gray-50"
+            placeholder="••••••••"
             secureTextEntry
           />
           {errors.password && (
-            <Text className="text-red-500 text-sm mt-1">{errors.password}</Text>
+            <Text className="text-red-500 text-xs mt-1">{errors.password}</Text>
           )}
         </View>
 
+        {/* Button */}
         <TouchableOpacity
           onPress={handleLogin}
-          className="h-12 rounded-full bg-blue-500 items-center justify-center"
+          className="h-12 rounded-xl bg-blue-600 items-center justify-center shadow-md"
         >
-          <Text className="text-white font-bold">Mag LOGIN</Text>
+          <Text className="text-white font-bold text-lg">
+            LOGIN
+          </Text>
         </TouchableOpacity>
 
-        {/* register  have an account */}
-          <View className="flex-row justify-center">
-            <Text className="text-gray-500">wala pakay account? </Text>
-            <TouchableOpacity onPress={() => router.push("/register")}>
-              <Text className="text-blue-500 font-bold">Register Diri</Text>
-            </TouchableOpacity>
-          </View>
+        {/* Divider */}
+        <View className="flex-row items-center">
+          <View className="flex-1 h-[1px] bg-gray-200" />
+          <Text className="mx-2 text-gray-400 text-xs">OR</Text>
+          <View className="flex-1 h-[1px] bg-gray-200" />
+        </View>
+
+        {/* Register */}
+        <View className="flex-row justify-center">
+          <Text className="text-gray-500">No account yet? </Text>
+          <TouchableOpacity onPress={() => router.push("/register")}>
+            <Text className="text-blue-600 font-bold">Sign up here</Text>
+          </TouchableOpacity>
+        </View>
+
       </View>
     </View>
   );

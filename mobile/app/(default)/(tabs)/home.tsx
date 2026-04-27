@@ -21,32 +21,52 @@ export default function Home() {
   }, []);
 
   return (
-    <View className="flex-1 p-4">
+    <View className="flex-1 bg-gray-100">
 
-      <TouchableOpacity
-        onPress={() => router.push("/(pages)/home/create" as any)}
-        className="h-12 rounded-full bg-blue-500 items-center justify-center mb-4"
-      >
-        <Text className="text-white font-bold">Create Blog</Text>
-      </TouchableOpacity>
-
+      {/* Blog List */}
       <FlatList
+        contentContainerStyle={{ padding: 16, paddingBottom: 100 }}
         data={blogs}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
           <TouchableOpacity
             onPress={() => router.push(`/(pages)/home/${item.id}` as any)}
-            className="border p-4 mb-4 gap-2"
+            className="bg-white rounded-2xl mb-4 overflow-hidden shadow-md"
           >
-            <Text className="font-bold text-lg">{item.title}</Text>
+            {/* Image */}
             <Image
               source={{ uri: `http://127.0.0.1:8000/storage/${item.image}` }}
-              style={{ width: "100%", height: 200 }}
+              className="w-full h-48"
             />
-            <Text>{item.description}</Text>
+
+            {/* Content */}
+            <View className="p-4 gap-2">
+              <Text className="text-lg font-extrabold text-gray-800">
+                {item.title}
+              </Text>
+
+              <Text
+                numberOfLines={2}
+                className="text-gray-500 text-sm"
+              >
+                {item.description}
+              </Text>
+
+              <Text className="text-blue-500 text-xs mt-1">
+                Read more →
+              </Text>
+            </View>
           </TouchableOpacity>
         )}
       />
+
+      {/* Floating Create Button */}
+      <TouchableOpacity
+        onPress={() => router.push("/(pages)/home/create" as any)}
+        className="absolute bottom-6 right-6 bg-blue-600 w-14 h-14 rounded-full items-center justify-center shadow-lg"
+      >
+        <Text className="text-white text-2xl font-bold">+</Text>
+      </TouchableOpacity>
 
     </View>
   );

@@ -28,13 +28,7 @@ export default function Register() {
   }>({});
 
   const validate = () => {
-    const newErrors: {
-      name?: string;
-      email?: string;
-      password?: string;
-      password_confirmation?: string;
-      image?: string;
-    } = {};
+    const newErrors: any = {};
 
     if (!name) newErrors.name = "Name is required.";
 
@@ -55,6 +49,7 @@ export default function Register() {
     } else if (password !== password_confirmation) {
       newErrors.password_confirmation = "Passwords do not match.";
     }
+
     if (!image) newErrors.image = "Image is required.";
 
     setErrors(newErrors);
@@ -80,74 +75,94 @@ export default function Register() {
   };
 
   const handleRegister = async () => {
-  if (!validate()) return;
-  await register({ name, email, password, password_confirmation, image });
-  alert("Registration successful! Please log in.");
-  router.push("/login");  
-};
+    if (!validate()) return;
+    await register({ name, email, password, password_confirmation, image });
+    alert("Registration successful! Please log in.");
+    router.push("/login");
+  };
 
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-      <View className="flex-1 items-center justify-center p-4">
-        <View className="bg-white shadow-md p-4 w-full gap-4">
-          <Text className="text-xl font-bold text-center">Register</Text>
+      <View className="flex-1 justify-center px-6 bg-blue-50">
 
-          {/* Image Picker */}
-<TouchableOpacity
-  onPress={pickImage}
-  className="h-12 px-4 border items-center justify-center"
->
-  <Text>Pick Image</Text>
-</TouchableOpacity>
+        <View className="bg-white rounded-3xl p-6 shadow-xl gap-5">
 
-{image && (
-  <Image
-    source={{ uri: image }}
-    style={{ width: 100, height: 100 }}
-  />
-)}
-{errors.image && (
-  <Text className="text-red-500 text-sm mt-1">{errors.image}</Text>
-)}
+          {/* Title */}
+          <View className="items-center">
+            <Text className="text-3xl font-extrabold text-blue-600">
+              Create Account
+            </Text>
+            <Text className="text-gray-400 text-sm mt-1">
+              Join us today
+            </Text>
+          </View>
+
+          {/* Avatar Picker */}
+          <View className="items-center">
+            <TouchableOpacity
+              onPress={pickImage}
+              className="w-24 h-24 rounded-full bg-gray-100 items-center justify-center overflow-hidden border-2 border-blue-200"
+            >
+              {image ? (
+                <Image
+                  source={{ uri: image }}
+                  className="w-full h-full"
+                />
+              ) : (
+                <Text className="text-gray-400 text-xs text-center">
+                  Upload Photo
+                </Text>
+              )}
+            </TouchableOpacity>
+
+            {errors.image && (
+              <Text className="text-red-500 text-xs mt-2">
+                {errors.image}
+              </Text>
+            )}
+          </View>
 
           {/* Name */}
           <View>
+            <Text className="text-gray-600 mb-1 ml-1">Full Name</Text>
             <TextInput
               value={name}
               onChangeText={setName}
-              className="h-12 px-4 border"
-              placeholder="pangalan nimo diri"
+              className="h-12 px-4 rounded-xl border border-gray-200 bg-gray-50"
+              placeholder="Enter your name"
             />
             {errors.name && (
-              <Text className="text-red-500 text-sm mt-1">{errors.name}</Text>
+              <Text className="text-red-500 text-xs mt-1">{errors.name}</Text>
             )}
           </View>
 
           {/* Email */}
           <View>
+            <Text className="text-gray-600 mb-1 ml-1">Email</Text>
             <TextInput
               value={email}
               onChangeText={setEmail}
-              className="h-12 px-4 border"
-              placeholder="diri kay email"
+              className="h-12 px-4 rounded-xl border border-gray-200 bg-gray-50"
+              placeholder="example@email.com"
               autoCapitalize="none"
             />
             {errors.email && (
-              <Text className="text-red-500 text-sm mt-1">{errors.email}</Text>
+              <Text className="text-red-500 text-xs mt-1">{errors.email}</Text>
             )}
           </View>
 
           {/* Password */}
           <View>
+            <Text className="text-gray-600 mb-1 ml-1">Password</Text>
             <TextInput
               value={password}
               onChangeText={setPassword}
-              className="h-12 px-4 border"
-              placeholder="password ayaw ng iloveu123"
+              className="h-12 px-4 rounded-xl border border-gray-200 bg-gray-50"
+              placeholder="Enter password"
               secureTextEntry
             />
             {errors.password && (
-              <Text className="text-red-500 text-sm mt-1">
+              <Text className="text-red-500 text-xs mt-1">
                 {errors.password}
               </Text>
             )}
@@ -155,32 +170,36 @@ export default function Register() {
 
           {/* Confirm Password */}
           <View>
+            <Text className="text-gray-600 mb-1 ml-1">Confirm Password</Text>
             <TextInput
               value={password_confirmation}
               onChangeText={setPasswordConfirmation}
-              className="h-12 px-4 border"
-              placeholder="balika imong password"
+              className="h-12 px-4 rounded-xl border border-gray-200 bg-gray-50"
+              placeholder="Repeat password"
               secureTextEntry
             />
             {errors.password_confirmation && (
-              <Text className="text-red-500 text-sm mt-1">
+              <Text className="text-red-500 text-xs mt-1">
                 {errors.password_confirmation}
               </Text>
             )}
           </View>
 
+          {/* Button */}
           <TouchableOpacity
             onPress={handleRegister}
-            className="h-12 rounded-full bg-blue-500 items-center justify-center"
+            className="h-12 rounded-xl bg-blue-600 items-center justify-center shadow-md"
           >
-            <Text className="text-white font-bold">Maghimo ug Account</Text>
+            <Text className="text-white font-bold text-lg">
+              SIGN UP
+            </Text>
           </TouchableOpacity>
 
-          {/* Already have an account */}
+          {/* Login */}
           <View className="flex-row justify-center">
-            <Text className="text-gray-500">naa nakay account? </Text>
+            <Text className="text-gray-500">Already have an account? </Text>
             <TouchableOpacity onPress={() => router.push("/login")}>
-              <Text className="text-blue-500 font-bold">pag Sign-in na</Text>
+              <Text className="text-blue-600 font-bold">Login</Text>
             </TouchableOpacity>
           </View>
 

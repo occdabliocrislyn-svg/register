@@ -5,6 +5,7 @@ import {
   TextInput,
   TouchableOpacity,
   Image,
+  ScrollView,
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { useState } from "react";
@@ -16,23 +17,13 @@ export default function Create() {
   const [title, setTitle] = useState("");
   const [image, setImage] = useState<any>(null);
   const [description, setDescription] = useState("");
-  const [errors, setErrors] = useState<{
-    title?: string;
-    image?: string;
-    description?: string;
-  }>({});
+  const [errors, setErrors] = useState<any>({});
 
   const validate = () => {
-    const newErrors: {
-      title?: string;
-      image?: string;
-      description?: string;
-    } = {};
-
+    const newErrors: any = {};
     if (!title) newErrors.title = "Title is required.";
     if (!description) newErrors.description = "Description is required.";
     if (!image) newErrors.image = "Image is required.";
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -44,7 +35,7 @@ export default function Create() {
     if (!permissionResult.granted) {
       Alert.alert(
         "Permission required",
-        "Permission to access the media library is required.",
+        "Permission to access the media library is required."
       );
       return;
     }
@@ -69,7 +60,6 @@ export default function Create() {
       formData.append("title", title);
       formData.append("description", description);
 
-      // ✅ convert blob URL to File for web
       const response = await fetch(image.uri);
       const blob = await response.blob();
       const file = new File([blob], "blog.jpg", { type: blob.type });
@@ -77,7 +67,6 @@ export default function Create() {
 
       await axios.post("/create/blog", formData);
 
-      // ✅ reset
       setTitle("");
       setDescription("");
       setImage(null);
@@ -90,66 +79,95 @@ export default function Create() {
   };
 
   return (
-    <View className="p-4 gap-4">
+    <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+      <View className="flex-1 bg-gray-100 px-5 py-6">
 
-      {/* Title */}
-      <View>
-        <TextInput
-          value={title}
-          onChangeText={setTitle}
-          className="h-12 px-4 border"
-          placeholder="Enter title"
-        />
-        {errors.title && (
-          <Text className="text-red-500 text-sm mt-1">{errors.title}</Text>
-        )}
+        {/* Card */}
+        <View className="bg-white rounded-3xl p-5 shadow-xl gap-5">
+
+          {/* Header */}
+          <View className="items-center">
+            <Text className="text-2xl font-extrabold text-green-600">
+              Create Blog
+            </Text>
+            <Text className="text-gray-400 text-sm">
+              Share your story ✍️
+            </Text>
+          </View>
+
+          {/* Image Preview */}
+          <TouchableOpacity
+            onPress={pickImage}
+            className="h-44 bg-gray-200 rounded-2xl items-center justify-center overflow-hidden"
+          >
+            {image ? (
+              <Image
+                source={{ uri: image.uri }}
+                className="w-full h-full"
+              />
+            ) : (
+              <Text className="text-gray-500">Tap to upload image</Text>
+            )}
+          </TouchableOpacity>
+          {errors.image && (
+            <Text className="text-red-500 text-xs">{errors.image}</Text>
+          )}
+
+          {/* Title */}
+          <View>
+            <Text className="text-gray-600 mb-1 ml-1">Title</Text>
+            <TextInput
+              value={title}
+              onChangeText={setTitle}
+              className="h-12 px-4 rounded-xl border border-gray-200 bg-gray-50"
+              placeholder="Enter blog title"
+            />
+            {errors.title && (
+              <Text className="text-red-500 text-xs mt-1">
+                {errors.title}
+              </Text>
+            )}
+          </View>
+
+          {/* Description */}
+          <View>
+            <Text className="text-gray-600 mb-1 ml-1">Description</Text>
+            <TextInput
+              value={description}
+              onChangeText={setDescription}
+              multiline
+              className="h-28 px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-start"
+              placeholder="Write something..."
+            />
+            {errors.description && (
+              <Text className="text-red-500 text-xs mt-1">
+                {errors.description}
+              </Text>
+            )}
+          </View>
+
+          {/* Create Button */}
+          <TouchableOpacity
+            onPress={handleCreateBlog}
+            className="h-12 rounded-xl bg-green-600 items-center justify-center shadow-md"
+          >
+            <Text className="text-white font-bold text-lg">
+              Publish
+            </Text>
+          </TouchableOpacity>
+
+          {/* Back Button */}
+          <TouchableOpacity
+            onPress={router.back}
+            className="h-12 rounded-xl bg-red-500 items-center justify-center"
+          >
+            <Text className="text-white font-bold">
+              Back
+            </Text>
+          </TouchableOpacity>
+
+        </View>
       </View>
-
-      {/* Description */}
-      <View>
-        <TextInput
-          value={description}
-          onChangeText={setDescription}
-          className="h-12 px-4 border"
-          placeholder="Enter description"
-        />
-        {errors.description && (
-          <Text className="text-red-500 text-sm mt-1">{errors.description}</Text>
-        )}
-      </View>
-
-      {/* Image Picker */}
-      <View>
-        <TouchableOpacity
-          onPress={pickImage}
-          className="h-12 bg-blue-500 items-center justify-center"
-        >
-          <Text className="text-white">Browse Image</Text>
-        </TouchableOpacity>
-        {errors.image && (
-          <Text className="text-red-500 text-sm mt-1">{errors.image}</Text>
-        )}
-      </View>
-
-      {image && (
-        <Image
-          className="h-40"
-          source={{ uri: image.uri }}
-        />
-      )}
-
-      <TouchableOpacity
-        onPress={handleCreateBlog}
-        className="h-12 rounded-full bg-green-500 items-center justify-center"
-      >
-        <Text className="text-white font-bold">Create Blog</Text>
-      </TouchableOpacity>
-    <TouchableOpacity
-        onPress={router.back}
-        className="h-12 rounded-full bg-red-500 items-center justify-center"
-      >
-        <Text className="text-white font-bold">balik sa balay</Text>
-      </TouchableOpacity>
-    </View> 
+    </ScrollView>
   );
 }
